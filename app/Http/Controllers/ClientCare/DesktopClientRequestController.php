@@ -209,7 +209,7 @@ class DesktopClientRequestController extends Controller
                 ], 404);
             }
 
-            if($platform !== 'viber'){
+            if(!in_array($platform, ['viber', 'mobile'])){
                 $company_code = explode('-', $platform)[1];
 
                 if(!in_array($findPatient->company_code, $allowed_platform_company[$company_code])){
@@ -1006,7 +1006,7 @@ class DesktopClientRequestController extends Controller
                 ], 404);
             }
 
-            if($platform !== 'viber'){
+            if(!in_array($platform, ['viber', 'mobile'])){
                 $company_code = explode('-', $platform)[1];
 
                 if(!in_array($findPatient->company_code, $allowed_platform_company[$company_code])){
